@@ -2,25 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learning Quiz</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="choices"></div>
-    <button onclick="nextQ()">Next</button>
-    <p id="score">Score: 0</p>
-
-    <script src="./script.js?v=1"></script>
-</body>
-
     <h1>Quiz Time!</h1>
     <div id="quizbox">
         <h2 id="question">Question will appear here</h2>
-        </div id="choices"></div>
-        <button onclick="nextQ()">Next</button>
-        <p id="score">Score: 0</p>
+        <div id="choices"></div>
+        <button id="next" type="button" onclick="nextQ()" disabled>Next</button>
+        <p id="score" aria-live="polite">Score: 0</p>
     </div>
-
-    <script src="script.js?v=1"></script>
+    <script src="script.js"></script>
 </body>
 </html>
