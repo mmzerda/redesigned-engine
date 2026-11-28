@@ -14,8 +14,11 @@ const quiz = [
 
 let current = 0;
 let score = 0;
+let answered = false;
 
 function showQuestion() {
+  answered = false;
+  document.getElementById('next').disabled = true;
   const q = quiz[current];
   document.getElementById("question").textContent = q.question;
 
@@ -33,9 +36,13 @@ function showQuestion() {
 window.onload = showQuestion;
 
 function checkAnswer(selected) {
+  if (answered) return;
+  answered = true;
+  document.getElementById('next').disabled = false;
   const correct = quiz[current].answer;
   const buttons = document.querySelectorAll("#choices button");
   buttons.forEach(btn => {
+    btn.disabled = true;
     if (btn.textContent === correct) {
       btn.style.background = "#2ecc71";  //green for right
     } else if (btn.textContent === selected && selected!== correct) {
@@ -51,6 +58,7 @@ function checkAnswer(selected) {
   }
 }
 function nextQ() {
+  if (!answered) return;
   // reset all choice buttons to original color
   document.querySelectorAll("#choices button").forEach(btn => {
     btn.style.background = "#667eea";
@@ -63,7 +71,7 @@ function nextQ() {
     // optional: reset if you want
     current = 0;
     score = 0;
-    document.getElementById("score").textContent = "score: 0";
+    document.getElementById("score").textContent = "Score: 0";
 }
 showQuestion();             
 }
